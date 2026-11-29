@@ -4164,46 +4164,6 @@ $('reminder-toggle-btn').addEventListener('click', toggleReminderEnabled);
 $('reminder-hours-input').addEventListener('change', saveReminderHours);
 $('notif-permission-btn').addEventListener('click', enablePushNotifications);
 
-// "Comme d'habitude" : au lieu de reprendre littéralement la toute dernière
-// entrée (qui peut être une tétée de nuit atypique, ou même — bug latent
-// corrigé au passage — une entrée d'un autre type que biberon puisque
-// l'ancien filtre "type !== vomit" laissait passer couches/sommeil/santé),
-// on reprend la valeur la plus fréquente sur les 7 derniers jours. Historique
-// récent trop court (<5 tétées) -> on élargit aux 10 dernières tétées, toutes
-// dates confondues, plutôt que de retomber sur une valeur unique non fiable.
-function mostFrequentValue(values){
-  if(!values.length) return null;
-  const counts = new Map();
-  for(const v of values) counts.set(v, (counts.get(v) || 0) + 1);
-  let best = values[0], bestCount = 0;
-  for(const [v, c] of counts){ if(c > bestCount){ best = v; bestCount = c; } }
-  return best;
-}
-
-function computeUsualBottleValues(){
-  const allBottles = entries.filter(e => e.type === 'biberon').sort((a, b) => b.timestamp - a.timestamp);
-  if(!allBottles.length) return null;
-
-  const sevenDaysAgo = Date.now() - 7 * 24 * 3600000;
-  let pool = allBottles.filter(e => e.timestamp >= sevenDaysAgo);
-  if(pool.length < 5) pool = allBottles.slice(0, 10);
-
-  const ml = mostFrequentValue(pool.map(e => e.ml).filter(v => v != null)) ?? allBottles[0].ml;
-  const diaper = mostFrequentValue(pool.map(e => e.diaper).filter(v => v != null)) ?? allBottles[0].diaper ?? 'none';
-  return { ml, diaper };
-}
-
-$('same-as-last-btn').addEventListener('click', () => {
-  const usual = computeUsualBottleValues();
-  if(!usual){
-    showToast('Aucun biberon précédent trouvé');
-    return;
-  }
-  $('ml-input').value = usual.ml;
-  selectDiaper(usual.diaper);
-  showToast('Quantité habituelle reprise');
-});
-
 $('import-toggle').addEventListener('click', () => {
   $('import-box').classList.toggle('hidden');
 });
