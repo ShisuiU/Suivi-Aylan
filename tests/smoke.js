@@ -508,6 +508,32 @@ async function run() {
     const defaut = await page.evaluate(() => document.getElementById('ml-input').value);
     assert(quick.some((b) => b.data === defaut), `La valeur par défaut du champ (${defaut} ml) fait partie des raccourcis proposés`);
 
+    // Une seule ligne : un retour à la ligne décalait tout le bas de la modale.
+    const rail = await page.evaluate(() => {
+      const el = document.getElementById('quick-ml');
+      const btns = [...el.querySelectorAll('button')];
+      return {
+        lignes: new Set(btns.map((b) => b.offsetTop)).size,
+        debordement: el.scrollWidth - el.clientWidth,
+        overflowX: getComputedStyle(el).overflowX,
+      };
+    });
+    assert(rail.lignes === 1, `Tous les boutons tiennent sur une seule ligne (reçu ${rail.lignes} ligne(s))`);
+    assert(rail.overflowX === 'auto' || rail.overflowX === 'scroll', 'Le rail est bien défilable horizontalement');
+    assert(rail.debordement > 0, 'Le rail déborde, donc il y a bien des quantités à révéler en faisant glisser');
+
+    // Le dernier volume n'est atteignable qu'après avoir fait glisser : c'est
+    // le cas que le retour à la ligne masquait, il doit rester cliquable.
+    await page.evaluate(() => {
+      const el = document.getElementById('quick-ml');
+      el.scrollLeft = el.scrollWidth;
+    });
+    await page.waitForTimeout(200);
+    await page.click('#quick-ml button[data-ml="300"]');
+    await page.waitForTimeout(100);
+    assert(await page.evaluate(() => document.getElementById('ml-input').value) === '300',
+      'Le dernier volume du rail reste cliquable une fois révélé');
+
     await page.click('#quick-ml button[data-ml="210"]');
     await page.waitForTimeout(100);
     assert(await page.evaluate(() => document.getElementById('ml-input').value) === '210',

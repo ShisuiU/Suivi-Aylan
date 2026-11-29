@@ -416,15 +416,30 @@
   }
   .ml-unit{ color: var(--ink-faint); font-size:14px; }
 
-  /* Grille plutôt que flex-wrap : à sept volumes, le dernier se retrouvait
-     seul sur une deuxième ligne, avec l'air d'un oubli. Quatre colonnes
-     donnent 4 + 3, des boutons de largeur égale et des cibles tactiles plus
-     larges. Classe exclusive à #quick-ml (vérifié) — .quick-ml-btn-toggle est
-     une autre classe, que ce sélecteur ne touche pas. */
-  .quick-ml{ display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:10px; }
+  /* Rail d'une seule ligne qui défile horizontalement. Ni retour à la ligne
+     ni grille : les deux ajoutaient une rangée qui décalait tout le bas de la
+     modale, et la liste s'allongera encore à mesure qu'Aylan grandit.
+     Les marges négatives font déborder le rail jusqu'aux bords du panneau
+     (dont le padding horizontal est de 20px) : un bouton se retrouve
+     visiblement coupé à droite, et c'est ce qui signale qu'on peut faire
+     glisser — sans flèches, sans dégradé, sans JS. Le padding interne remet
+     le premier bouton dans l'alignement du reste du contenu, et
+     scroll-padding fait que l'accroche s'y aligne aussi.
+     Classe exclusive à #quick-ml (vérifié) — .quick-ml-btn-toggle est une
+     autre classe, que ce sélecteur ne touche pas. */
+  .quick-ml{
+    display:flex; gap:8px; margin:10px -20px 0;
+    padding:0 20px 2px;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type: x proximity; scroll-padding:0 20px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .quick-ml::-webkit-scrollbar{ display:none; }
   .quick-ml button{
+    flex:0 0 auto; scroll-snap-align:start;
     background: var(--bg-2); border:1px solid var(--line); color: var(--ink-dim);
-    padding: 7px 12px; border-radius: 999px; font-size:12.5px; cursor:pointer; font-family:'Karla';
+    padding: 7px 14px; border-radius: 999px; font-size:12.5px; cursor:pointer; font-family:'Karla';
     transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
   }
   .quick-ml button:active{ transform: scale(0.93); }
