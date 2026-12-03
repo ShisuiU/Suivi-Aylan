@@ -2554,6 +2554,8 @@ function renderStats(){
     if(diaperBadge2) diaperBadge2.classList.add('hidden');
     const vomitBadge2 = $('vomit-qa-badge');
     if(vomitBadge2) vomitBadge2.classList.add('hidden');
+    const massageBadge2 = $('massage-qa-badge');
+    if(massageBadge2) massageBadge2.classList.add('hidden');
     return;
   }
 
@@ -2667,6 +2669,12 @@ function renderStats(){
   if(vomitBadge){
     vomitBadge.textContent = vomitCount;
     vomitBadge.classList.toggle('hidden', vomitCount === 0);
+  }
+  const massageCount = todays.filter(e => e.type === 'massage').length;
+  const massageBadge = $('massage-qa-badge');
+  if(massageBadge){
+    massageBadge.textContent = massageCount;
+    massageBadge.classList.toggle('hidden', massageCount === 0);
   }
 
   checkReminderNotification(overdue, lastBottleTimestamp);
@@ -2815,6 +2823,24 @@ function entryRowHtml(e){
       </div>
     </div>`;
   }
+  if(e.type === 'massage'){
+    return `
+    <div class="entry" data-id="${e.id}">
+      <div class="node massage-node"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 11.5V7a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.6a5 5 0 0 1-3.7-1.6l-3.3-3.6a1.6 1.6 0 0 1 2.3-2.2L9 15.2"/></svg></div>
+      <div class="entry-card">
+        <div class="entry-main">
+          <div class="entry-time">${e.time}</div>
+          <div class="entry-details">
+            <div class="entry-massage-label">Massage</div>
+          </div>
+        </div>
+        <div class="entry-actions">
+          ${entryAuthorBadgeHtml(e)}
+          <button class="entry-del" data-del="${e.id}">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }
   if(e.type === 'diaper'){
     return `
     <div class="entry" data-id="${e.id}">
@@ -2922,6 +2948,7 @@ function entrySearchSummaryLabel(e){
   if(e.type === 'biberon') return `🍼 ${e.ml} ml` + (isDiaperChange(e.diaper) ? ' · ' + diaperLabel(e.diaper) : '');
   if(e.type === 'diaper') return `💧 ${diaperLabel(e.diaper)}`;
   if(e.type === 'vomit') return '🤮 Vomissement';
+  if(e.type === 'massage') return '🤲 Massage';
   if(e.type === 'sleep') return '🌙 Sommeil' + (e.end != null ? ' · ' + formatDuration(e.durationMin != null ? e.durationMin : (e.end - e.start) / 60000) : ' · en cours');
   if(e.type === 'health') return healthKindLabel(e);
   return '';
@@ -3003,6 +3030,7 @@ function dayDotClasses(dayEntries){
     { type:'biberon', cls:'dot-milk' },
     { type:'diaper', cls:'dot-diaper' },
     { type:'vomit', cls:'dot-vomit' },
+    { type:'massage', cls:'dot-massage' },
     { type:'sleep', cls:'dot-sleep' },
     { type:'health', cls:'dot-health' },
   ];
@@ -3093,8 +3121,8 @@ function renderCalDayDetail(){
     return;
   }
 
-  const bottleEntries = dayEntries.filter(e => e.type !== 'vomit');
-  const vomitCount = dayEntries.length - bottleEntries.length;
+  const bottleEntries = dayEntries.filter(e => e.type === 'biberon');
+  const vomitCount = dayEntries.filter(e => e.type === 'vomit').length;
   const totalMl = bottleEntries.reduce((s,e)=> s + (e.ml||0), 0);
   container.innerHTML = `
     <div class="cal-day-detail-label">${label} · ${bottleEntries.length} biberon${bottleEntries.length>1?'s':''} · ${totalMl} ml${vomitCount ? ` · ${vomitCount} vomissement${vomitCount>1?'s':''}` : ''}</div>
@@ -3367,6 +3395,30 @@ async function logVomit(){
     };
     await addEntryToDB(entry);
     showToast('Vomissement enregistré', { actionLabel: 'Annuler', onAction: () => removeEntryFromDB(entry.id) });
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+// Massage : même geste que le vomi — une tape, l'entrée part à l'heure
+// courante, annulable depuis le toast. Pas de modale, pas de champ : si ça
+// demandait plus de deux secondes, on ne le noterait pas sur le moment.
+async function logMassage(){
+  const btn = $('massage-log-btn');
+  if(btn.disabled) return;
+  btn.disabled = true;
+  try{
+    const now = new Date();
+    const entry = {
+      id: generateId('e'),
+      type: 'massage',
+      time: nowTimeStr(),
+      timestamp: now.getTime(),
+      dayKey: todayKey(now),
+      authorEmail: auth.currentUser ? auth.currentUser.email : null
+    };
+    await addEntryToDB(entry);
+    showToast('Massage enregistré', { actionLabel: 'Annuler', onAction: () => removeEntryFromDB(entry.id) });
   }finally{
     btn.disabled = false;
   }
@@ -3993,6 +4045,7 @@ document.querySelectorAll('#diaper-type-row .diaper-btn').forEach(btn => {
 });
 
 $('vomit-log-btn').addEventListener('click', logVomit);
+$('massage-log-btn').addEventListener('click', logMassage);
 
 $('diaper-log-btn').addEventListener('click', () => {
   if(editingDiaperId !== null){

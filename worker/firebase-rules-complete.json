@@ -58,7 +58,7 @@
             "entries": {
               "$entryId": {
                 ".validate": "newData.hasChildren(['id', 'type', 'timestamp', 'dayKey'])",
-                "type": { ".validate": "newData.val() == 'biberon' || newData.val() == 'diaper' || newData.val() == 'sleep' || newData.val() == 'vomit' || newData.val() == 'health'" },
+                "type": { ".validate": "newData.val() == 'biberon' || newData.val() == 'diaper' || newData.val() == 'sleep' || newData.val() == 'vomit' || newData.val() == 'health' || newData.val() == 'massage'" },
                 "ml": { ".validate": "newData.val() == null || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000)" },
                 "diaper": { ".validate": "newData.val() == null || newData.val() == 'none' || newData.val() == 'pipi' || newData.val() == 'caca' || newData.val() == 'both' || newData.val() == 'skip'" },
                 "comment": { ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 500)" },
