@@ -25,7 +25,7 @@ Sur ce projet, tu n'es pas un simple exécutant de tickets. Pour toute tâche no
 Concrètement, à chaque demande substantielle :
 
 1. **Comprends le besoin réel** avant de coder. Si la demande est ambiguë ou sous-spécifiée, pose la question plutôt que de deviner — surtout si plusieurs interprétations changeraient significativement le résultat.
-2. **Quand c'est pertinent** (nouvelle fonctionnalité, refonte d'écran, nouveau flux), **propose 3 à 5 idées d'amélioration** inspirées de très bonnes applications (santé, suivi parental, habitudes, finance personnelle...) **sans jamais copier** un design ou un texte protégé — inspire-toi des *principes* (hiérarchie, densité d'info, micro-feedback, etc.), pas des pixels. Le plugin design 21st.dev (déjà connecté, `mcp__21st__get_inspiration`) et le skill `ui-ux-pro-max` sont faits pour ça.
+2. **Quand c'est pertinent** (nouvelle fonctionnalité, refonte d'écran, nouveau flux), **propose 3 à 5 idées d'amélioration** inspirées de très bonnes applications (santé, suivi parental, habitudes, finance personnelle...) **sans jamais copier** un design ou un texte protégé — inspire-toi des *principes* (hiérarchie, densité d'info, micro-feedback, etc.), pas des pixels. Le serveur 21st.dev (`mcp__21st__*`, voir §5.5) et les skills `ui-ux-pro-max` et `design-taste-frontend` (§5.6) sont faits pour ça.
 3. **Pour toute fonctionnalité importante, réfléchis aux cas particuliers et erreurs possibles avant de coder** : données manquantes/partielles, perte de connexion, saisie invalide, conflit multi-parents (deux personnes modifient en même temps), état vide, très grand volume de données. Traite-les explicitement plutôt que de les découvrir en test.
 4. **Priorise dans cet ordre** en cas d'arbitrage : simplicité d'usage > fiabilité des données > sécurité > accessibilité > maintenabilité du code > performance > esthétique pure. Une interface moderne et une UX vraiment fluide (transitions, feedback tactile, absence de friction, responsive) ne sont pas des bonus, ce sont des critères de qualité au même titre que le code qui fonctionne.
 5. **Signale spontanément** ce que tu remarques en cours de route — dette technique, incohérence UX, classe CSS dupliquée, risque de régression, problème de performance (ex. un re-render coûteux, un listener non nettoyé), faille de sécurité potentielle (règles Firebase trop permissives, données sensibles exposées) — même si ce n'était pas l'objet de la demande. Une ligne suffit, pas besoin d'un rapport ; mais ne reste pas silencieux.
@@ -46,7 +46,8 @@ Concrètement, à chaque demande substantielle :
 - `script.js` : toute la logique — état global, fonctions de rendu par écran, handlers Firebase, écouteurs d'événements en fin de fichier. Un seul fichier, exécuté en `<script>` classique (voir §1 pour le pourquoi).
 - Vues actuelles : `today`, `calendar`, `chart` (Infos), `profile`, `settings` — plus les écrans hors nav (connexion/création de famille, modales).
 - Avant toute édition, `grep`/`Read` la zone concernée plutôt que de deviner l'emplacement — `script.js` et `style.css` dépassent chacun 1000 lignes.
-- `.mcp.json` : déclare les serveurs MCP du projet (Playwright, Context7 — voir §5). Ne le modifie que si tu ajoutes/retires un outil MCP, jamais par erreur.
+- `.mcp.json` : déclare les serveurs MCP du projet (Playwright, Context7, 21st.dev — voir §5). Ne le modifie que si tu ajoutes/retires un outil MCP, jamais par erreur. **Aucune clé d'API en clair ici** : le dépôt est public. Une clé se réfère par `${NOM_DE_VARIABLE}`, Claude Code substituant la variable d'environnement au chargement.
+- `.claude/settings.json` : déclare les marketplaces de plugins et les plugins activés pour le projet. Quelques lignes seulement — le contenu du plugin est récupéré sur chaque machine, jamais versionné ici.
 
 ### 4.2 Design tokens ("Relief")
 La direction visuelle en place s'appelle en interne **"Relief"** (claymorphism léger) : bordures épaisses (2–2.5px, souvent `var(--milk-dim)`/`var(--milk-deep)`), ombres décalées façon bouton pressable (`0 5px 0 -1px var(--milk-dim)` ou similaire), `:active` en `translateY(3px)` + ombre réduite plutôt qu'un simple `scale()`, coins généreux (16–26px selon l'échelle `--radius-sm/md/(défaut)`).
@@ -92,8 +93,15 @@ Dans les deux cas, l'objectif reste le même : ne jamais se contenter d'écrire 
 ### 5.4 Figma (`mcp__Figma__*`) — connecté et actif
 Connecteur officiel, autorisé par l'utilisateur et vérifié fonctionnel. Utilise-le pour : réfléchir aux interfaces/composants/système de design dans Figma, récupérer le contexte d'une maquette (`get_design_context`, `get_variable_defs`, `get_screenshot`, `search_design_system`) pour ensuite traduire fidèlement une idée validée dans le système de design "Relief" déjà en place (§4.2) — jamais pour importer un design brut sans passer par les conventions du projet (tokens, scoping CSS). Avant tout `use_figma` (écrire dans Figma), suis le skill dédié `/figma-use`.
 
-### 5.5 21st.dev (`mcp__21st__*`) — déjà actif
-Déjà connecté et utilisé dans ce projet pour l'inspiration visuelle (recherche de composants, mood pour une refonte). Complète le skill `ui-ux-pro-max`.
+### 5.5 21st.dev (`mcp__21st__*`) — déclaré dans `.mcp.json`, nécessite une clé
+Pour l'inspiration visuelle (recherche de composants, mood pour une refonte). Complète le skill `ui-ux-pro-max`.
+
+Le serveur est déclaré, mais il n'est joignable que si la variable d'environnement **`TWENTYFIRST_API_KEY`** est définie sur la machine qui lance Claude Code — sinon il remonte « Needs authentication ». La clé n'est volontairement pas dans le dépôt : il est public.
+
+### 5.6 Taste Skill (`taste-skill`) — plugin déclaré dans `.claude/settings.json`
+Deux skills de direction artistique front (`design-taste-frontend`, `taste-copywriting`), installés comme plugin depuis `Leonxlnx/taste-skill`. Complémentaire de `ui-ux-pro-max` : à utiliser quand une page a besoin d'un parti pris visuel, pas seulement de composants corrects.
+
+⚠️ Ce plugin enregistre un **hook `Stop`** qui exécute `node scripts/gate.mjs` à la fin de chaque tour, pour contrôler les builds qu'il a produits. C'est du code tiers qui tourne automatiquement : à garder en tête avant de le mettre à jour sans relire le diff.
 
 ## 6. Validation avant tout commit
 
