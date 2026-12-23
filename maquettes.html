@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refonte Suivi Aylan</title>
+<meta name="claude:search" content="Galerie de maquettes pour la refonte de l'écran d'accueil d'une application de suivi de bébé. Trois directions visuelles distinctes présentées côte à côte en mode clair et en mode sombre, dans des cadres de téléphone, avec des données fictives. Chaque direction porte un nom, des étiquettes et un paragraphe expliquant son parti pris. Sert à choisir une direction avant implémentation.">
+<style>
+/* ============================================================
+   Galerie de maquettes — écran "Aujourd'hui", 3 directions.
+   Fichier autonome : aucune police externe, aucune dépendance.
+   Les trois cadres sont des rendus statiques à données fictives.
+   ============================================================ */
+:root{
+  --page-bg:#f4f4f5; --page-ink:#18181b; --page-dim:#71717a; --page-line:#e4e4e7;
+  --page-card:#ffffff;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+:root:not([data-theme="light"]){
+  @media (prefers-color-scheme: dark){
+    :root{ --page-bg:#0a0a0b; --page-ink:#fafafa; --page-dim:#a1a1aa; --page-line:#27272a; --page-card:#141416; }
+  }
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page-bg:#0a0a0b; --page-ink:#fafafa; --page-dim:#a1a1aa; --page-line:#27272a; --page-card:#141416;
+  }
+}
+:root[data-theme="dark"]{
+  --page-bg:#0a0a0b; --page-ink:#fafafa; --page-dim:#a1a1aa; --page-line:#27272a; --page-card:#141416;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--page-bg); color:var(--page-ink);
+  font-family:var(--sys); -webkit-font-smoothing:antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:48px 16px 80px; }
+header.top{ margin-bottom:40px; }
+header.top h1{ font-size:30px; font-weight:800; letter-spacing:-.02em; margin:0 0 10px; text-wrap:balance; }
+header.top p{ margin:0; color:var(--page-dim); font-size:15px; line-height:1.6; max-width:62ch; }
+header.top p + p{ margin-top:10px; }
+
+.dir{ margin-top:56px; padding-top:36px; border-top:1px solid var(--page-line); }
+.dir:first-of-type{ border-top:0; }
+.dir-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px; }
+.dir-head h2{ font-size:22px; font-weight:750; letter-spacing:-.015em; margin:0; }
+.tag{
+  font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  padding:4px 9px; border-radius:999px; border:1px solid var(--page-line); color:var(--page-dim);
+}
+.tag.reco{ border-color:#16a34a; color:#16a34a; }
+.dir-note{ margin:0 0 24px; color:var(--page-dim); font-size:14.5px; line-height:1.65; max-width:70ch; }
+.dir-note b{ color:var(--page-ink); font-weight:650; }
+
+.pair{ display:flex; gap:26px; flex-wrap:wrap; }
+.framed{ display:flex; flex-direction:column; gap:9px; }
+.framed > span{ font-size:11.5px; font-weight:650; letter-spacing:.05em; text-transform:uppercase; color:var(--page-dim); }
+
+/* Cadre "téléphone" — proportions 390x844 réduites */
+.phone{
+  width:300px; height:650px; border-radius:38px; overflow:hidden;
+  border:1px solid var(--page-line);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.45);
+  position:relative; display:flex; flex-direction:column;
+  font-size:13px;
+}
+.notch{ height:26px; flex:0 0 26px; display:flex; align-items:flex-end; justify-content:center; }
+.notch i{ display:block; width:82px; height:5px; border-radius:99px; background:currentColor; opacity:.18; }
+.screen{ flex:1; overflow:hidden; display:flex; flex-direction:column; padding:0 16px; }
+.tabbar{
+  flex:0 0 54px; display:flex; align-items:center; justify-content:space-around;
+  padding:0 14px 8px;
+}
+.tabbar i{ width:19px; height:19px; border-radius:5px; background:currentColor; opacity:.22; display:block; }
+.tabbar i.on{ opacity:1; }
+
+/* ---------------- Direction A — Veilleuse ---------------- */
+.A{
+  --bg:#faf9f7; --sheet:#ffffff; --ink:#1c1b19; --dim:#6e6a63; --faint:#9b958b; --line:#e9e5df;
+  --accent:#c8781e; --bottle:#c8781e; --diaper:#2f7d6e; --growth:#4c5ba8;
+  background:var(--bg); color:var(--ink);
+}
+.A.dk{
+  --bg:#0b0c0e; --sheet:#141619; --ink:#f2f1ee; --dim:#9a968e; --faint:#6b6760; --line:#22262b;
+  --accent:#e0a14a; --bottle:#e0a14a; --diaper:#4fa896; --growth:#7e8cd6;
+}
+.A .hero{ padding:18px 0 4px; }
+.A .eyebrow{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+.A .big{ font-size:62px; line-height:.92; font-weight:730; letter-spacing:-.04em; margin:8px 0 0; font-variant-numeric:tabular-nums; }
+.A .big small{ font-size:24px; font-weight:600; letter-spacing:-.01em; color:var(--dim); margin-left:2px; }
+.A .sub{ margin-top:9px; font-size:13.5px; color:var(--dim); }
+.A .sub b{ color:var(--bottle); font-weight:650; }
+.A .strip{ display:flex; gap:0; margin:18px 0 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.A .cell{ flex:1; padding:11px 10px 11px 0; min-width:0; }
+.A .cell + .cell{ border-left:1px solid var(--line); padding-left:12px; }
+.A .cell:last-child{ padding-right:0; }
+.A .cell .v{ font-size:19px; font-weight:700; letter-spacing:-.02em; }
+.A .cell .l{ font-size:10.5px; color:var(--faint); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
+.A .seclbl{ font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin:16px 0 8px; }
+.A .row{ display:flex; align-items:center; gap:11px; padding:9px 0; border-bottom:1px solid var(--line); }
+.A .row:last-child{ border-bottom:0; }
+.A .dot{ width:7px; height:7px; border-radius:99px; flex:0 0 7px; }
+.A .t{ font-size:13px; color:var(--dim); width:38px; font-variant-numeric:tabular-nums; }
+.A .txt{ font-size:13.5px; font-weight:600; flex:1; }
+.A .meta{ font-size:12px; color:var(--faint); }
+.A .actions{ margin-top:auto; padding:10px 0 6px; display:flex; gap:9px; }
+.A .act{
+  flex:1; height:52px; border-radius:15px; border:0; color:#fff; background:var(--accent);
+  font-family:inherit; font-size:14px; font-weight:680; display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.A .act.alt{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+.A .tabbar{ color:var(--ink); }
+.A .tabbar i.on{ background:var(--accent); }
+
+/* ---------------- Direction B — Fiche ---------------- */
+.B{
+  --bg:#ffffff; --ink:#111113; --dim:#6b6f76; --faint:#9aa0a8; --rule:#e4e6ea;
+  --accent:#14604a; --bottle:#14604a; --diaper:#8a5b1f; --growth:#3a4a8f;
+  background:var(--bg); color:var(--ink);
+}
+.B.dk{
+  --bg:#0e0f11; --ink:#ecedef; --dim:#8a8f97; --faint:#5f656d; --rule:#1e2024;
+  --accent:#4fb596; --bottle:#4fb596; --diaper:#d09a55; --growth:#8c9ae0;
+}
+.B .masthead{ display:flex; align-items:baseline; justify-content:space-between; padding:16px 0 10px; border-bottom:2px solid var(--ink); }
+.B .masthead .nm{ font-size:15px; font-weight:750; letter-spacing:-.01em; }
+.B .masthead .dt{ font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); }
+.B .lead{ padding:14px 0 12px; border-bottom:1px solid var(--rule); display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
+.B .lead .k{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--dim); }
+.B .lead .n{ font-size:44px; font-weight:700; letter-spacing:-.035em; line-height:1; margin-top:5px; font-variant-numeric:tabular-nums; }
+.B .lead .r{ text-align:right; font-size:12.5px; color:var(--dim); line-height:1.5; }
+.B .lead .r b{ color:var(--bottle); font-weight:700; display:block; font-size:16px; }
+.B dl{ margin:0; padding:2px 0; }
+.B .dr{ display:flex; align-items:baseline; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--rule); }
+.B .dr dt{ font-size:12px; color:var(--dim); }
+.B .dr dd{ margin:0; font-size:15px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+.B .seclbl{ font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--dim); margin:15px 0 0; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+.B .ln{ display:flex; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--rule); }
+.B .ln .t{ font-size:12.5px; color:var(--dim); width:38px; font-variant-numeric:tabular-nums; }
+.B .ln .bar{ width:3px; align-self:stretch; border-radius:2px; }
+.B .ln .txt{ flex:1; font-size:13.5px; font-weight:620; }
+.B .ln .meta{ font-size:12px; color:var(--faint); }
+.B .actions{ margin-top:auto; padding:10px 0 6px; display:flex; gap:8px; }
+.B .act{ flex:1; height:50px; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); border-radius:4px; font-family:inherit; font-size:13.5px; font-weight:700; letter-spacing:.01em; }
+.B .act.alt{ background:transparent; color:var(--ink); }
+.B .tabbar{ color:var(--ink); }
+.B .tabbar i{ border-radius:2px; }
+.B .tabbar i.on{ background:var(--accent); }
+
+/* ---------------- Direction C — Rythme ---------------- */
+.C{
+  --bg:#f7f5f2; --sheet:#fffdfb; --ink:#26211d; --dim:#7a7069; --faint:#a89d94; --line:#e7e0d8;
+  --accent:#b5603c; --bottle:#b5603c; --diaper:#4e7c6b; --growth:#5c6b8a;
+  background:var(--bg); color:var(--ink);
+}
+.C.dk{
+  --bg:#12100e; --sheet:#1b1815; --ink:#f0ebe5; --dim:#a2978d; --faint:#6e645b; --line:#2a2522;
+  --accent:#d98a62; --bottle:#d98a62; --diaper:#6fa391; --growth:#8695b8;
+}
+.C .chead{ display:flex; align-items:center; gap:10px; padding:16px 0 12px; }
+.C .chead .av{ width:34px; height:34px; border-radius:11px; background:var(--accent); opacity:.9; flex:0 0 34px; }
+.C .chead .nm{ font-size:15px; font-weight:730; letter-spacing:-.01em; }
+.C .chead .sb{ font-size:11.5px; color:var(--dim); margin-top:1px; }
+.C .pills{ display:flex; gap:6px; margin-bottom:12px; }
+.C .pill{ flex:1; background:var(--sheet); border:1px solid var(--line); border-radius:12px; padding:8px 9px; }
+.C .pill .v{ font-size:16px; font-weight:730; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.C .pill .l{ font-size:10px; color:var(--faint); text-transform:uppercase; letter-spacing:.05em; margin-top:1px; }
+.C .ribbon{ position:relative; padding-left:54px; flex:0 0 auto; overflow:hidden; }
+.C .ribbon::before{ content:''; position:absolute; left:41px; top:4px; bottom:12px; width:2px; background:var(--line); border-radius:2px; }
+.C .ev{ position:relative; padding:0 0 15px; }
+.C .ev .hr{ position:absolute; left:-54px; top:0; width:32px; text-align:right; font-size:11.5px; color:var(--faint); font-variant-numeric:tabular-nums; }
+.C .ev .nd{ position:absolute; left:-17px; top:3px; width:9px; height:9px; border-radius:99px; border:2px solid var(--bg); }
+.C .ev .ttl{ font-size:14px; font-weight:680; letter-spacing:-.01em; }
+.C .ev .sub{ font-size:12px; color:var(--dim); margin-top:1px; }
+.C .now{ position:relative; padding:0 0 15px; }
+.C .now .hr{ position:absolute; left:-54px; top:-1px; width:32px; text-align:right; font-size:11.5px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.C .now .nd{ position:absolute; left:-19px; top:0; width:13px; height:13px; border-radius:99px; background:var(--accent); border:3px solid var(--bg); }
+.C .now .ttl{ font-size:21px; font-weight:740; letter-spacing:-.03em; line-height:1.1; }
+.C .now .sub{ font-size:12.5px; color:var(--dim); margin-top:3px; }
+.C .actions{ margin-top:auto; padding:8px 0 6px; display:flex; gap:8px; }
+.C .act{ flex:1; height:50px; border-radius:25px; border:0; background:var(--accent); color:#fff; font-family:inherit; font-size:13.5px; font-weight:700; }
+.C .act.alt{ background:var(--sheet); color:var(--ink); border:1px solid var(--line); }
+.C .tabbar{ color:var(--ink); }
+.C .tabbar i{ border-radius:99px; }
+.C .tabbar i.on{ background:var(--accent); }
+
+footer.end{ margin-top:64px; padding-top:28px; border-top:1px solid var(--page-line); color:var(--page-dim); font-size:14px; line-height:1.7; }
+footer.end b{ color:var(--page-ink); }
+@media (max-width:700px){ .phone{ width:280px; height:608px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Refonte de l'écran Aujourd'hui</h1>
+  <p>Trois directions réellement distinctes, pas trois nuances d'une même idée : elles ne placent pas l'information au même endroit et ne font pas le même pari sur ce qu'on regarde en premier. Clair et sombre pour chacune, données fictives.</p>
+  <p>Les trois respectent déjà les contraintes posées : temps écoulé dominant, actions en bas à portée de pouce, une couleur d'accent plus une couleur stable par type d'événement, police système, chiffres tabulaires, cibles de 44&nbsp;px.</p>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>A — Veilleuse</h2>
+    <span class="tag reco">Recommandée</span>
+    <span class="tag">Un seul chiffre</span>
+  </div>
+  <p class="dir-note">Tout l'écran est organisé autour d'une seule question : <b>ça fait combien de temps ?</b> Le chiffre occupe le haut, en très grand ; le reste descend d'un cran dans la hiérarchie. Les totaux du jour tiennent dans une bande fine à trois cases, séparées par des filets plutôt que par des cartes. Accent ambre chaud, choisi pour le confort nocturne. Le mode sombre est <b>vraiment</b> sombre (#0B0C0E), pas un gris de bureau.</p>
+  <div class="pair">
+    <div class="framed"><span>Clair</span>
+      <div class="phone A">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="hero">
+            <div class="eyebrow">Dernier biberon</div>
+            <div class="big">3 h 12<small> min</small></div>
+            <div class="sub">210 ml à 12:40 · couche <b>pipi</b></div>
+          </div>
+          <div class="strip">
+            <div class="cell"><div class="v">600 ml</div><div class="l">Aujourd'hui</div></div>
+            <div class="cell"><div class="v">3</div><div class="l">Biberons</div></div>
+            <div class="cell"><div class="v">2</div><div class="l">Couches</div></div>
+          </div>
+          <div class="seclbl">Aujourd'hui</div>
+          <div class="row"><span class="dot" style="background:var(--diaper)"></span><span class="t">14:05</span><span class="txt">Couche</span><span class="meta">Caca</span></div>
+          <div class="row"><span class="dot" style="background:var(--bottle)"></span><span class="t">12:40</span><span class="txt">210 ml</span><span class="meta">Pipi</span></div>
+          <div class="row"><span class="dot" style="background:var(--bottle)"></span><span class="t">09:10</span><span class="txt">180 ml</span><span class="meta">—</span></div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="framed"><span>Sombre</span>
+      <div class="phone A dk">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="hero">
+            <div class="eyebrow">Dernier biberon</div>
+            <div class="big">3 h 12<small> min</small></div>
+            <div class="sub">210 ml à 12:40 · couche <b>pipi</b></div>
+          </div>
+          <div class="strip">
+            <div class="cell"><div class="v">600 ml</div><div class="l">Aujourd'hui</div></div>
+            <div class="cell"><div class="v">3</div><div class="l">Biberons</div></div>
+            <div class="cell"><div class="v">2</div><div class="l">Couches</div></div>
+          </div>
+          <div class="seclbl">Aujourd'hui</div>
+          <div class="row"><span class="dot" style="background:var(--diaper)"></span><span class="t">14:05</span><span class="txt">Couche</span><span class="meta">Caca</span></div>
+          <div class="row"><span class="dot" style="background:var(--bottle)"></span><span class="t">12:40</span><span class="txt">210 ml</span><span class="meta">Pipi</span></div>
+          <div class="row"><span class="dot" style="background:var(--bottle)"></span><span class="t">09:10</span><span class="txt">180 ml</span><span class="meta">—</span></div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>B — Fiche</h2>
+    <span class="tag">Zéro carte</span>
+    <span class="tag">Dense et net</span>
+  </div>
+  <p class="dir-note">Le parti pris inverse : <b>aucune carte, aucune ombre</b>. La page est une seule feuille, structurée par des filets et deux épaisseurs de règle, comme une bonne fiche de suivi médical. Les libellés sont à gauche, les chiffres à droite, alignés et tabulaires — on compare deux lignes sans réfléchir. Vert profond pour l'accent. C'est la direction qui vieillira le mieux, et la plus lisible en plein soleil ; en contrepartie elle est plus froide, moins « tendre ».</p>
+  <div class="pair">
+    <div class="framed"><span>Clair</span>
+      <div class="phone B">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="masthead"><span class="nm">Aylan</span><span class="dt">Mar. 23 déc.</span></div>
+          <div class="lead">
+            <div><div class="k">Depuis le dernier biberon</div><div class="n">3:12</div></div>
+            <div class="r"><b>210 ml</b>à 12:40</div>
+          </div>
+          <dl>
+            <div class="dr"><dt>Volume du jour</dt><dd>600 ml</dd></div>
+            <div class="dr"><dt>Biberons</dt><dd>3</dd></div>
+            <div class="dr"><dt>Couches</dt><dd>2</dd></div>
+            <div class="dr"><dt>Dernière couche</dt><dd>14:05</dd></div>
+          </dl>
+          <div class="seclbl">Chronologie</div>
+          <div class="ln"><span class="t">14:05</span><span class="bar" style="background:var(--diaper)"></span><span class="txt">Couche</span><span class="meta">Caca</span></div>
+          <div class="ln"><span class="t">12:40</span><span class="bar" style="background:var(--bottle)"></span><span class="txt">210 ml</span><span class="meta">Pipi</span></div>
+          <div class="ln"><span class="t">09:10</span><span class="bar" style="background:var(--bottle)"></span><span class="txt">180 ml</span><span class="meta">—</span></div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="framed"><span>Sombre</span>
+      <div class="phone B dk">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="masthead"><span class="nm">Aylan</span><span class="dt">Mar. 23 déc.</span></div>
+          <div class="lead">
+            <div><div class="k">Depuis le dernier biberon</div><div class="n">3:12</div></div>
+            <div class="r"><b>210 ml</b>à 12:40</div>
+          </div>
+          <dl>
+            <div class="dr"><dt>Volume du jour</dt><dd>600 ml</dd></div>
+            <div class="dr"><dt>Biberons</dt><dd>3</dd></div>
+            <div class="dr"><dt>Couches</dt><dd>2</dd></div>
+            <div class="dr"><dt>Dernière couche</dt><dd>14:05</dd></div>
+          </dl>
+          <div class="seclbl">Chronologie</div>
+          <div class="ln"><span class="t">14:05</span><span class="bar" style="background:var(--diaper)"></span><span class="txt">Couche</span><span class="meta">Caca</span></div>
+          <div class="ln"><span class="t">12:40</span><span class="bar" style="background:var(--bottle)"></span><span class="txt">210 ml</span><span class="meta">Pipi</span></div>
+          <div class="ln"><span class="t">09:10</span><span class="bar" style="background:var(--bottle)"></span><span class="txt">180 ml</span><span class="meta">—</span></div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir">
+  <div class="dir-head">
+    <h2>C — Rythme</h2>
+    <span class="tag">Journée en ruban</span>
+    <span class="tag">La plus singulière</span>
+  </div>
+  <p class="dir-note">Ici le temps écoulé n'est pas un bloc séparé : il est <b>le haut vivant du ruban</b> de la journée. Les écarts entre les événements deviennent de l'espace vertical, donc la forme de la journée se lit d'un coup d'œil — un trou de quatre heures se voit sans lire un chiffre. Accent argile, dans la continuité chaude de l'app actuelle. C'est la plus distinctive, et la plus risquée : si la journée est chargée, le ruban doit être condensé pour rester lisible.</p>
+  <div class="pair">
+    <div class="framed"><span>Clair</span>
+      <div class="phone C">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="chead"><span class="av"></span><div><div class="nm">Aylan</div><div class="sb">11 mois · mardi 23 décembre</div></div></div>
+          <div class="pills">
+            <div class="pill"><div class="v">600 ml</div><div class="l">Volume</div></div>
+            <div class="pill"><div class="v">3</div><div class="l">Biberons</div></div>
+            <div class="pill"><div class="v">2</div><div class="l">Couches</div></div>
+          </div>
+          <div class="ribbon">
+            <div class="now"><span class="hr">15:52</span><span class="nd"></span><div class="ttl">3 h 12 min sans biberon</div><div class="sub">Dernier : 210 ml à 12:40</div></div>
+            <div class="ev"><span class="hr">14:05</span><span class="nd" style="background:var(--diaper)"></span><div class="ttl">Couche</div><div class="sub">Caca</div></div>
+            <div class="ev"><span class="hr">12:40</span><span class="nd" style="background:var(--bottle)"></span><div class="ttl">210 ml</div><div class="sub">Couche pipi juste avant</div></div>
+            <div class="ev"><span class="hr">09:10</span><span class="nd" style="background:var(--bottle)"></span><div class="ttl">180 ml</div></div>
+          </div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="framed"><span>Sombre</span>
+      <div class="phone C dk">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="chead"><span class="av"></span><div><div class="nm">Aylan</div><div class="sb">11 mois · mardi 23 décembre</div></div></div>
+          <div class="pills">
+            <div class="pill"><div class="v">600 ml</div><div class="l">Volume</div></div>
+            <div class="pill"><div class="v">3</div><div class="l">Biberons</div></div>
+            <div class="pill"><div class="v">2</div><div class="l">Couches</div></div>
+          </div>
+          <div class="ribbon">
+            <div class="now"><span class="hr">15:52</span><span class="nd"></span><div class="ttl">3 h 12 min sans biberon</div><div class="sub">Dernier : 210 ml à 12:40</div></div>
+            <div class="ev"><span class="hr">14:05</span><span class="nd" style="background:var(--diaper)"></span><div class="ttl">Couche</div><div class="sub">Caca</div></div>
+            <div class="ev"><span class="hr">12:40</span><span class="nd" style="background:var(--bottle)"></span><div class="ttl">210 ml</div><div class="sub">Couche pipi juste avant</div></div>
+            <div class="ev"><span class="hr">09:10</span><span class="nd" style="background:var(--bottle)"></span><div class="ttl">180 ml</div></div>
+          </div>
+          <div class="actions">
+            <button class="act">Biberon</button>
+            <button class="act alt">Couche</button>
+          </div>
+        </div>
+        <div class="tabbar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <p><b>Ma recommandation : A — Veilleuse.</b> C'est la seule des trois qui réponde directement à la priorité annoncée — comprendre en deux secondes, de nuit, fatigué. Un chiffre dominant, trois totaux dans une bande fine, deux boutons pleine largeur sous le pouce. Sa discipline typographique peut emprunter à B (filets plutôt que cartes, chiffres alignés à droite) sans rien perdre de sa chaleur.</p>
+  <p>B est le meilleur choix si tu veux quelque chose qui ressemble à un outil de suivi sérieux plutôt qu'à une app grand public. C est le plus mémorable, mais c'est aussi le pari : il faut le tester sur une vraie journée à huit biberons avant de s'engager.</p>
+</footer>
+
+</div>
+</body>
+</html>
